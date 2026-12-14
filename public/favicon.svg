@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#2B1420"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#E03575" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="24" stroke="#F9A8C4" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+  <circle cx="32" cy="32" r="19.5" fill="#3E1D2E" stroke="#F9A8C4" stroke-width="1.8"/>
+  <!-- Upper interlocking swap arrow arc -->
+  <path d="M47 19.5C43.2 14.9 37.9 12.4 32 12.4C24.2 12.4 17.5 16.9 14.3 23.4" stroke="#FFF8FA" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M43 20.6L48 20.6L47.8 15.6" fill="none" stroke="#F24C8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower interlocking swap arrow arc -->
+  <path d="M17 44.5C20.8 49.1 26.1 51.6 32 51.6C39.8 51.6 46.5 47.1 49.7 40.6" stroke="#F24C8C" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21 43.4L16 43.4L16.2 48.4" fill="none" stroke="#FFF8FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two-tone S monogram -->
+  <path d="M38.2 25.2C37.4 22.8 35 21.5 32 21.5C28.4 21.5 25.8 23.4 25.8 26.2C25.8 29.1 28.5 30.5 32 31.8" stroke="#FFF8FA" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M32 31.8C35.5 33.1 38.2 34.6 38.2 37.6C38.2 40.5 35.5 42.5 32 42.5C28.8 42.5 26.4 41.1 25.6 38.6" stroke="#F9A8C4" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Warm gold pivot dot -->
+  <circle cx="32" cy="31.8" r="2.4" fill="#F59E0B"/>
+</svg>

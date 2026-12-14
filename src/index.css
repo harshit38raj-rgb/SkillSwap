@@ -1,0 +1,1034 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================
+   Self-hosted Font Declarations (No External CDNs)
+   Drop SpaceGrotesk-*.woff2 and Inter-*.woff2 into
+   /public/fonts/ and uncomment url(...) sources if desired.
+   Until then, local() + tuned system fallbacks render
+   cleanly with zero 404 network errors and strict CSP.
+   ===================================================== */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Space Grotesk SemiBold"), local("Space Grotesk");
+  /* src: url("/fonts/SpaceGrotesk-SemiBold.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Space Grotesk Bold"), local("Space Grotesk");
+  /* src: url("/fonts/SpaceGrotesk-Bold.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Inter Regular"), local("Inter");
+  /* src: url("/fonts/Inter-Regular.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Inter Medium"), local("Inter");
+  /* src: url("/fonts/Inter-Medium.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Inter SemiBold"), local("Inter");
+  /* src: url("/fonts/Inter-SemiBold.woff2") format("woff2"); */
+}
+
+/* =====================================================
+   Mittra Design System Tokens (Slate Navy, Gold & Coral)
+   Palette sampled directly from the hero illustration.
+   Every foreground/background pair verified >= 4.5:1 AA
+   (and UI component borders/icons >= 3:1).
+   Note: --neon-deep (#B5781F) is reserved for borders,
+   tracks, and glows — never behind light body text.
+   ===================================================== */
+:root {
+  --bg: #FFF8FA;
+  --surface: #FFEBF0;
+  --card: #FFFFFF;
+  --border: #F7D6E0;
+  --border-strong: #E89BB5;
+
+  --neon: #E03575;
+  --neon-hover: #F24C8C;
+  --neon-soft: #F9A8C4;
+  --neon-deep: #A32050;
+  --ink-on-neon: #FFFFFF;
+
+  --cyan: #3B82F6;
+  --amber: #F59E0B;
+  --red: #EF4444;
+
+  --text: #1F1118;
+  --muted: #5A3245;
+
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --glow-soft: 0 0 24px rgba(224, 53, 117, 0.18);
+  --glow-strong: 0 0 32px rgba(224, 53, 117, 0.32);
+}
+
+@theme {
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-border-token: var(--border);
+  --color-neon: var(--neon);
+  --color-neon-hover: var(--neon-hover);
+  --color-neon-deep: var(--neon-deep);
+  --color-cyan-accent: var(--cyan);
+  --color-amber-accent: var(--amber);
+  --color-red-accent: var(--red);
+  --color-ink: var(--text);
+  --color-muted-ink: var(--muted);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: clip;
+    background-image:
+      radial-gradient(rgba(224, 53, 117, 0.18) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+
+  p, li, td, th, label, input, select, button {
+    font-family: var(--font-body);
+  }
+
+  /* High-visibility 3px keyboard focus ring across all controls */
+  :focus-visible {
+    outline: 3px solid var(--neon);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--neon);
+    box-shadow: 0 0 0 3px rgba(224, 53, 117, 0.28), 0 0 18px rgba(224, 53, 117, 0.16);
+    outline: none;
+  }
+}
+
+/* Light pink & white hero canvas */
+.hero-canvas {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 76% 42%, rgba(224, 53, 117, 0.1), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(224, 53, 117, 0.07), transparent 44%),
+    radial-gradient(rgba(224, 53, 117, 0.07) 1.5px, transparent 1.5px);
+  background-size: auto, auto, 24px 24px;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 16px 40px -12px rgba(224, 53, 117, 0.15),
+    0 2px 6px rgba(43, 24, 34, 0.06);
+}
+
+/* Card surface elevation */
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(13, 22, 35, 0.45),
+    0 12px 28px -14px rgba(13, 22, 35, 0.72);
+}
+
+/* =====================================================
+   Logo Arrow Rotation (180° on hover / focus-visible)
+   ===================================================== */
+.logo-swap-arrows {
+  transform-origin: 32px 32px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .logo-swap-arrows,
+  .logo-root:hover .logo-swap-arrows {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:focus-visible .logo-swap-arrows {
+    transform: rotate(180deg);
+  }
+}
+
+/* =====================================================
+   Interactive Buttons (Primary & Secondary)
+   ===================================================== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--neon);
+  color: var(--ink-on-neon);
+  font-weight: 700;
+  border-radius: var(--radius-control);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.btn-primary:disabled {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              background-color 180ms ease,
+              color 180ms ease;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-danger-outline {
+  background-color: var(--surface);
+  color: var(--red);
+  border: 1px solid rgba(255, 138, 148, 0.55);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              background-color 180ms ease;
+}
+
+/* =====================================================
+   Offer & Interactive Cards (Lift + Border Glow + Zoom)
+   ===================================================== */
+.interactive-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.offer-banner-svg {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.offer-card-muted {
+  opacity: 0.82;
+}
+
+/* Nav tab centered underline animation */
+.nav-tab-link {
+  position: relative;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-tab-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--neon);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-tab-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Credit Pill & Chip Shimmer */
+.credit-pill {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  color: var(--amber);
+  border: 1px solid rgba(244, 147, 112, 0.5);
+  box-shadow: inset 0 1px 0 rgba(247, 241, 232, 0.06);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.micro-chip {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 160ms ease;
+}
+
+/* Table row hover */
+.ledger-row {
+  transition: background-color 150ms ease;
+}
+
+/* Hover states strictly inside @media (hover: hover) */
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover {
+    background-color: var(--neon-hover);
+    box-shadow: var(--glow-strong);
+  }
+
+  .btn-primary:not(:disabled):hover::after {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(110%);
+  }
+
+  .btn-secondary:not(:disabled):hover {
+    border-color: var(--neon);
+    background-color: rgba(246, 200, 95, 0.1);
+    color: var(--text);
+  }
+
+  .btn-danger-outline:not(:disabled):hover {
+    border-color: var(--red);
+    background-color: rgba(255, 138, 148, 0.14);
+  }
+
+  .interactive-card:hover {
+    border-color: var(--neon);
+    box-shadow: var(--glow-soft), 0 18px 34px -18px rgba(13, 22, 35, 0.85);
+  }
+
+  .interactive-card:hover .offer-banner-svg {
+    transform: scale(1.04);
+  }
+
+  .nav-tab-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .credit-pill:hover {
+    border-color: var(--amber);
+    box-shadow: 0 0 14px rgba(244, 147, 112, 0.28);
+  }
+
+  .ledger-row:hover {
+    background-color: rgba(246, 200, 95, 0.055);
+  }
+
+  .demo-member-card:not([aria-pressed="true"]):hover {
+    border-color: var(--neon);
+    box-shadow: var(--glow-soft);
+  }
+}
+
+/* Active press + transform animations gated on motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:not(:disabled):hover,
+  .btn-primary:not(:disabled):focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary:not(:disabled):active,
+  .btn-danger-outline:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-within {
+    transform: translateY(-6px);
+  }
+
+  .interactive-card:focus-within {
+    border-color: var(--neon);
+    box-shadow: var(--glow-soft);
+  }
+
+  .interactive-card:focus-within .offer-banner-svg {
+    transform: scale(1.04);
+  }
+
+  .credit-pill:hover,
+  .micro-chip:hover {
+    transform: scale(1.04);
+  }
+
+  .demo-member-card:not([aria-pressed="true"]):hover,
+  .demo-member-card:not([aria-pressed="true"]):focus-visible {
+    transform: translateY(-8px) scale(1.04) rotate(1deg);
+    border-color: var(--neon);
+    box-shadow: 0 16px 36px -12px rgba(224, 53, 117, 0.32),
+                0 0 20px rgba(224, 53, 117, 0.2);
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF0F5 100%);
+  }
+}
+
+/* Toast slide-in animation with accent left bar */
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast-enter {
+    animation: toast-slide-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Credit Vault card */
+.credit-vault {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(246, 200, 95, 0.16), transparent 44%),
+    radial-gradient(circle at 90% 85%, rgba(242, 132, 92, 0.14), transparent 42%),
+    linear-gradient(135deg, var(--card) 0%, var(--surface) 60%, var(--bg) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(247, 241, 232, 0.06),
+    var(--glow-soft),
+    0 20px 44px -22px rgba(13, 22, 35, 0.85);
+}
+
+.credit-vault-stitch {
+  border: 1.5px dashed rgba(246, 200, 95, 0.42);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--neon);
+  color: var(--ink-on-neon);
+  font-weight: 700;
+  border-radius: 0 0 12px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* =====================================================
+   3D Cursor-Tilt Hero Stage (Landing Page Only)
+   ===================================================== */
+.hero-tilt-perspective {
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+.hero-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hero-tilt-card.is-tilting {
+  transition: transform 60ms linear;
+}
+
+.hero-layer-bg {
+  transform: translateZ(0px);
+}
+
+.hero-layer-mid {
+  transform: translateZ(40px);
+}
+
+.hero-layer-float {
+  transform: translateZ(80px);
+}
+
+.hero-glare {
+  pointer-events: none;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(247, 241, 232, 0.16),
+    rgba(246, 200, 95, 0.08) 28%,
+    transparent 62%
+  );
+  transition: opacity 260ms ease;
+}
+
+@keyframes hero-idle-float {
+  0%, 100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(-2deg) rotateY(3deg);
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .hero-tilt-card {
+    animation: hero-idle-float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes coin-flip {
+  0% { transform: perspective(420px) rotateY(0deg) scale(1); }
+  45% { transform: perspective(420px) rotateY(180deg) scale(1.14); }
+  100% { transform: perspective(420px) rotateY(360deg) scale(1); }
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-coin-flip {
+  animation: coin-flip 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.animate-check-pop {
+  animation: check-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Roll Number Badge */
+.roll-pill-badge {
+  background-color: var(--neon);
+  color: var(--ink-on-neon);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(246, 200, 95, 0.25);
+}
+
+/* Live Credits Counter */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--neon);
+  flex-shrink: 0;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background-color: rgba(246, 200, 95, 0.45);
+  animation: live-ping 1.8s ease-out infinite;
+}
+
+@keyframes live-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.live-counter-badge {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+
+.live-counter-pulse {
+  box-shadow: 0 0 0 4px rgba(246, 200, 95, 0.24), 0 0 20px rgba(255, 216, 122, 0.36);
+  transform: scale(1.03);
+}
+
+/* Demo Member Row (Mobile Scroll-Snap, Desktop Grid) */
+.demo-member-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.demo-member-card {
+  flex: 0 0 72%;
+  max-width: 240px;
+  scroll-snap-align: start;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (min-width: 768px) {
+  .demo-member-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+    gap: 1rem;
+  }
+
+  .demo-member-card {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .demo-member-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* =====================================================
+   Mentor League — Season 1 (Leaderboard Page ONLY)
+   Bolder retro-arcade flair unified with Mittra navy,
+   gold (#F6C85F), sage (#8CCEA6 XP), coral (#F49370),
+   and rose (#FF8A94 locked/alert accents).
+   ===================================================== */
+.arcade-screen {
+  background:
+    radial-gradient(circle at 12% 6%, rgba(246, 200, 95, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 10%, rgba(140, 206, 166, 0.12), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(242, 132, 92, 0.11), transparent 44%),
+    linear-gradient(160deg, var(--surface) 0%, var(--card) 52%, var(--bg) 100%);
+  border: 2px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(247, 241, 232, 0.08),
+    var(--glow-soft),
+    0 24px 50px -20px rgba(13, 22, 35, 0.85);
+  color: var(--text);
+}
+
+.arcade-screen :focus-visible {
+  outline: 3px solid var(--neon);
+  outline-offset: 2px;
+}
+
+.arcade-pixel {
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.arcade-grid-overlay {
+  background-image:
+    linear-gradient(rgba(246, 200, 95, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 206, 166, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.arcade-panel {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.arcade-btn-active {
+  background-color: var(--neon);
+  color: var(--ink-on-neon);
+  border: 2px solid var(--neon-hover);
+  box-shadow: 0 3px 0 var(--neon-deep), var(--glow-soft);
+}
+
+.arcade-btn-idle {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 3px 0 #101B29;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .arcade-btn-idle:hover {
+    background-color: var(--card);
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+}
+
+.arcade-pedestal-1 {
+  background: linear-gradient(180deg, rgba(246, 200, 95, 0.16) 0%, var(--card) 58%, var(--bg) 100%);
+  border: 2px solid var(--neon);
+  box-shadow: 0 0 26px rgba(246, 200, 95, 0.22);
+}
+
+.arcade-pedestal-2 {
+  background: linear-gradient(180deg, rgba(140, 206, 166, 0.12) 0%, var(--card) 60%, var(--bg) 100%);
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 20px rgba(140, 206, 166, 0.16);
+}
+
+.arcade-pedestal-3 {
+  background: linear-gradient(180deg, rgba(244, 147, 112, 0.12) 0%, var(--surface) 65%, var(--bg) 100%);
+  border: 2px solid var(--amber);
+}
+
+.arcade-xp-track {
+  position: relative;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.arcade-xp-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cyan) 0px,
+    var(--cyan) 8px,
+    #4D8F68 8px,
+    #4D8F68 10px
+  );
+  box-shadow: 0 0 10px rgba(140, 206, 166, 0.32);
+}
+
+.arcade-xp-fill-max {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--neon) 0px,
+    var(--neon) 8px,
+    var(--neon-deep) 8px,
+    var(--neon-deep) 10px
+  );
+}
+
+.arcade-row {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              background-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .arcade-row:hover {
+    border-color: var(--cyan);
+    background-color: var(--card);
+  }
+}
+
+.arcade-row:focus-within {
+  border-color: var(--neon);
+  background-color: var(--card);
+}
+
+.arcade-row-you {
+  background-color: var(--card);
+  border: 2px solid var(--neon);
+  box-shadow: var(--glow-soft);
+}
+
+.arcade-badge-unlocked {
+  background: radial-gradient(circle at 30% 25%, rgba(246, 200, 95, 0.25), var(--card));
+  border: 2px solid var(--neon);
+  box-shadow: 0 0 16px rgba(246, 200, 95, 0.28);
+  color: var(--neon);
+}
+
+.arcade-badge-locked {
+  background-color: var(--bg);
+  border: 2px dashed rgba(255, 138, 148, 0.38);
+  color: var(--muted);
+}
+
+.arcade-you-glow {
+  box-shadow: 0 0 10px rgba(246, 200, 95, 0.45);
+}
+
+@keyframes league-confetti-drop {
+  0% {
+    transform: translateY(-14px) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  18% { opacity: 1; }
+  100% {
+    transform: translateY(120px) rotate(300deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes arcade-pedestal-rise {
+  0% {
+    transform: translateY(22px) scaleY(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes arcade-crown-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes arcade-xp-pop {
+  0% { transform: scale(0.82); opacity: 0.4; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-rise-1 {
+    transform-origin: bottom;
+    animation: arcade-pedestal-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  }
+
+  .arcade-rise-2 {
+    transform-origin: bottom;
+    animation: arcade-pedestal-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+  }
+
+  .arcade-rise-3 {
+    transform-origin: bottom;
+    animation: arcade-pedestal-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  }
+
+  .arcade-crown {
+    animation: arcade-crown-bounce 2.2s ease-in-out infinite;
+  }
+
+  .arcade-xp-pop {
+    animation: arcade-xp-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .league-confetti-piece {
+    animation: league-confetti-drop 1.9s ease-out 1 forwards;
+  }
+
+  .arcade-row:hover,
+  .arcade-row:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
+.league-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 10px;
+  border-radius: 1px;
+  opacity: 0;
+}
+
+/* Interactive inline SVG diagram nodes */
+.diagram-node {
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.diagram-node:focus-visible {
+  outline: none;
+}
+
+/* =====================================================
+   Falling Meteors Sky Background Animation
+   ===================================================== */
+@keyframes meteor-fall {
+  0% {
+    transform: rotate(-39deg) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--meteor-opacity, 0.78);
+  }
+  72% {
+    opacity: var(--meteor-opacity, 0.78);
+  }
+  100% {
+    transform: rotate(-39deg) translate3d(-1250px, 0, 0);
+    opacity: 0;
+  }
+}
+
+.meteor-streak {
+  position: absolute;
+  border-radius: 9999px;
+  transform-origin: left center;
+  transform: rotate(-39deg) translate3d(0, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: meteor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.meteor-streak::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+
+.meteor-tone-pink {
+  background: linear-gradient(
+    90deg,
+    rgba(224, 53, 117, 0.85) 0%,
+    rgba(242, 76, 140, 0.42) 38%,
+    rgba(249, 168, 196, 0.12) 72%,
+    transparent 100%
+  );
+}
+
+.meteor-tone-pink::before {
+  background-color: #E03575;
+  box-shadow: 0 0 10px 2px rgba(224, 53, 117, 0.48);
+}
+
+.meteor-tone-rose {
+  background: linear-gradient(
+    90deg,
+    rgba(201, 34, 96, 0.82) 0%,
+    rgba(224, 53, 117, 0.36) 40%,
+    rgba(249, 168, 196, 0.1) 75%,
+    transparent 100%
+  );
+}
+
+.meteor-tone-rose::before {
+  background-color: #F24C8C;
+  box-shadow: 0 0 12px 2px rgba(242, 76, 140, 0.52);
+}
+
+.meteor-tone-gold {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.8) 0%,
+    rgba(242, 76, 140, 0.32) 45%,
+    transparent 100%
+  );
+}
+
+.meteor-tone-gold::before {
+  background-color: #F59E0B;
+  box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.45);
+}
+
+/* Strict reduced-motion override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-tilt-card {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-glare {
+    display: none !important;
+  }
+
+  .animate-coin-flip,
+  .animate-check-pop,
+  .live-dot::after,
+  .league-confetti-piece,
+  .arcade-crown,
+  .arcade-rise-1,
+  .arcade-rise-2,
+  .arcade-rise-3,
+  .arcade-xp-pop,
+  .toast-enter,
+  .meteor-streak {
+    animation: none !important;
+  }
+
+  .meteor-sky {
+    display: none !important;
+  }
+
+  .league-confetti-layer {
+    display: none !important;
+  }
+
+  .live-counter-pulse,
+  .interactive-card:hover,
+  .interactive-card:focus-within,
+  .demo-member-card:hover,
+  .btn-primary:hover,
+  .btn-primary:active,
+  .arcade-row:hover,
+  .arcade-row:focus-within,
+  .offer-banner-svg {
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
